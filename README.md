@@ -1,0 +1,2 @@
+# ohsungec
+Ohsung Electronics
