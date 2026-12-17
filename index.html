@@ -1,0 +1,936 @@
+
+<style>
+  /* 1. 블로그 기본 UI 숨김 */
+  header, #header, #header-wrapper, .header-wrapper, .navbar, #navbar, .tabs-outer, .PageList, #PageList1, nav,
+  footer, #footer, #footer-wrapper, .footer-wrapper, .site-footer, .attribution, #Attribution1, .blog-pager,
+  .breadcrumbs, #Blog1 .post-title, .post-header, .post-meta, .post-footer, .comments, #sidebar-wrapper, aside {
+    display: none !important;
+  }
+  .main-wrapper, .content-wrapper, .container, #main, .main, .blog-posts, .post-outer, .post, .hentry, article {
+    width: 100% !important; max-width: 1140px !important; margin: 0 auto !important; padding: 0 !important;
+    background: transparent !important; box-shadow: none !important; border: none !important; float: none !important;
+  }
+
+  /* 2. 스킨 기본 붉은색 링크/강조 컬러 원천 차단 (!important 강제 적용) */
+  .tree-container a,
+  .tree-container a:link,
+  .tree-container a:visited,
+  .tree-container a:active,
+  .tree-container button {
+    color: #2c2e33 !important;
+    text-decoration: none !important;
+    transition: all 0.18s ease !important;
+  }
+  .darkTheme .tree-container a,
+  .darkTheme .tree-container a:link,
+  .darkTheme .tree-container a:visited,
+  .darkTheme .tree-container button {
+    color: #e4e2dd !important;
+  }
+
+  /* 3. 상단 헤더 */
+  .tree-header { text-align: center; padding: 90px 20px 42px; }
+  .tree-header h2 {
+    font-family: 'Kaushan Script', cursive !important;
+    font-size: 46px !important; font-weight: 400 !important;
+    color: #1d1d1f !important; margin: 0 0 10px 0 !important;
+  }
+  .darkTheme .tree-header h2 { color: #f3efe6 !important; }
+  .tree-header p { font-size: 14.5px; color: #6e7178 !important; margin: 0; }
+  .darkTheme .tree-header p { color: #9e9b95 !important; }
+
+  .tree-container {
+    max-width: 1020px; margin: 0 auto 90px; padding: 0 24px;
+    font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+  }
+
+  /* 4. 상단 컨트롤 바 */
+  .tree-controls {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    margin-bottom: 24px; padding: 14px 16px;
+    border: 1px solid rgba(130, 130, 130, 0.22); border-radius: 10px;
+    background: rgba(130, 130, 130, 0.03);
+  }
+  .tree-search {
+    flex: 1; min-width: 220px; padding: 9px 14px; font-size: 14px;
+    border: 1px solid rgba(130, 130, 130, 0.3); border-radius: 6px;
+    background: transparent; color: inherit; outline: none;
+  }
+  .tree-search:focus { border-color: #55585e; }
+  .tree-btn {
+    padding: 8px 13px; font-size: 13px; font-weight: 600; cursor: pointer;
+    border: 1px solid rgba(130, 130, 130, 0.3); border-radius: 6px;
+    background: transparent;
+  }
+  .tree-btn:hover { background: rgba(130, 130, 130, 0.1) !important; }
+
+  /* 5. 트리 노드 스타일 (차분한 뉴트럴 그레이 톤) */
+  .tree-root-card {
+    border: 1px solid rgba(130, 130, 130, 0.2); border-radius: 8px;
+    margin-bottom: 10px; overflow: hidden;
+  }
+  .tree-parent {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 13px 16px; cursor: pointer; font-weight: 700; font-size: 15px;
+    color: #222428; background: rgba(130, 130, 130, 0.04); user-select: none;
+  }
+  .darkTheme .tree-parent { color: #eceae4; }
+  .tree-parent:hover { background: rgba(130, 130, 130, 0.09); }
+  .tree-parent-left { display: flex; align-items: center; gap: 10px; }
+  .tree-arrow { display: inline-block; font-size: 11px; color: #7a7d85; transition: transform 0.2s; width: 14px; }
+  .tree-root-card.open .tree-arrow { transform: rotate(90deg); }
+  .tree-desc-badge {
+    font-size: 12.5px; font-weight: 400; color: #6e7178; margin-left: 6px;
+  }
+  .darkTheme .tree-desc-badge { color: #9c9992; }
+
+  .tree-children {
+    display: none; padding: 6px 16px 12px 34px;
+    border-top: 1px solid rgba(130, 130, 130, 0.14);
+  }
+  .tree-root-card.open .tree-children { display: block; }
+
+  .tree-item {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    padding: 9px 10px; border-bottom: 1px dashed rgba(130, 130, 130, 0.16);
+    gap: 10px; font-size: 13.8px;
+  }
+  .tree-item:last-child { border-bottom: none; }
+  .tree-item:hover { background: rgba(130, 130, 130, 0.05); border-radius: 6px; }
+  .tree-item-info { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .tree-item-link { font-weight: 600; }
+  .tree-item-link:hover {
+    color: #000000 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 4px;
+  }
+  .darkTheme .tree-item-link:hover { color: #ffffff !important; }
+  .tree-item-desc { font-size: 12.5px; color: #71747a; }
+  .darkTheme .tree-item-desc { color: #9a9790; }
+
+  .copy-mini-btn {
+    font-size: 11.5px; padding: 4px 10px; border-radius: 5px; cursor: pointer;
+    border: 1px solid rgba(130, 130, 130, 0.28); background: transparent;
+    color: #55585e !important;
+  }
+  .darkTheme .copy-mini-btn { color: #b5b2ab !important; }
+  .copy-mini-btn:hover { background: rgba(130, 130, 130, 0.14) !important; color: #111 !important; }
+  .darkTheme .copy-mini-btn:hover { color: #fff !important; }
+
+  /* 6. 토스트 알림 */
+  #copy-toast {
+    position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+    background: #222428; color: #fff; padding: 10px 22px; border-radius: 999px;
+    font-size: 13.5px; opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 9999;
+  }
+  .darkTheme #copy-toast { background: #f3efe6; color: #1a1918; }
+  #copy-toast.show { opacity: 1; }
+</style>
+
+
+<script>
+  (function() {
+    var d = ['https:/', '/fonts', '.google', 'apis.com', '/css2?family=Kaushan+Script&display=swap'].join('');
+    var link = document.createElement('link'); link.rel = 'stylesheet'; link.href = d;
+    document.head.appendChild(link);
+  })();
+</script>
+
+
+
+
+
+
+
+
+
+<div class="tree-header">
+  <h2>QA Workspace</h2>
+  <p>품질보증팀 서버(\\histar_file\품질보증팀) 통합 디렉토리 및 역할 안내</p>
+</div>
+
+
+<div class="tree-container">
+  <div class="tree-controls">
+    <input type="text" id="folderSearchInput" class="tree-search" placeholder="폴더명 또는 업무 설명 검색 (예: Q-Gate, 검교정, 승인원, Claim...)" />
+    <button type="button" class="tree-btn" onclick="toggleAllFolders(true)">모두 펼치기</button>
+    <button type="button" class="tree-btn" onclick="toggleAllFolders(false)">모두 접기</button>
+    <a href="/p/dqa-archive.html" class="tree-btn">📑 DQA Archive</a>
+    <a href="/p/folder-setup-guide.html" class="tree-btn">⚙ 탐색기 설정법</a>
+  </div>
+
+  <div id="folderTreeMount"></div>
+</div>
+<div id="copy-toast"></div>
+
+
+<script>
+const BASE_SERVER = "\\\\histar_file\\품질보증팀";
+
+const FOLDER_DATA_PART1 = [
+  {
+    name: "00-경영일반", desc: "팀 기본 방침, 경영합리화 및 공통 양식",
+    children: [
+      { name: "001-방침 표지", desc: "연간 품질 방침 표지 자료" },
+      { name: "002-경영합리화", desc: "경영합리화 추진 실적 및 자료" },
+      { name: "003-품질보증팀 폴더", desc: "품질보증팀 공통 공용 보관함" }
+    ]
+  },
+  {
+    name: "01-경영계획", desc: "사업계획, 교육훈련, 직무분장 및 리스크 관리",
+    children: [
+      { name: "014-방침계획", desc: "품질 전략 및 중장기 방침 계획" },
+      { name: "17-교육훈련", desc: "팀원 교육 일지 및 훈련 계획" },
+      { name: "18-직무분장", desc: "파트별·개인별 업무 분장표" },
+      { name: "19-리스크평가&관리계획서", desc: "품질 리스크 평가 및 대응 계획" },
+      { name: "2017년도 하계 휴가기가전 자체 점검", desc: "하계 휴가기간 안전/설비 점검" },
+      { name: "20-근로시간관리", desc: "근무 및 잔업 시간 관리" },
+      { name: "50-GQA팀 건강 검진", desc: "팀원 건강검진 일정 및 안내" }
+    ]
+  },
+  {
+    name: "43-개발", desc: "신모델 Q-Gate, 개발 검토보고서 및 DQA 업무",
+    children: [
+      { name: "02_Q-Gate 실적", desc: "DQA 주간실적 및 연구소 Q-Gate KPI 관리" },
+      { name: "03_검토보고서 GQA공유", desc: "개발 단계별 품질 검토보고서" },
+      { name: "04_검토보고서 8D Report 양식", desc: "8D 리포트 표준 양식" },
+      { name: "05_PC Editor", desc: "PC 에디터 관련 자료" },
+      { name: "06_사전검토", desc: "개발 초기 사전 품질 검토 자료" },
+      { name: "11_기타", desc: "개발 품질 기타 참고 자료" },
+      { name: "99_임시_김민규", desc: "개인 임시 작업 폴더" }
+    ]
+  },
+  {
+    name: "56-외주처관리", desc: "협력업체 평가, 품질현황 및 기준서",
+    children: [
+      { name: "45-Global 품질 현황", desc: "글로벌 외주처 품질 지표" },
+      { name: "562-업체평가", desc: "협력사 정기/신규 평가 결과" },
+      { name: "563-협력업체 조직도 및 회사현황", desc: "업체별 일반 현황 및 비상연락망" },
+      { name: "564-협력업체별 품질현황", desc: "업체별 불량률 및 품질 추이" },
+      { name: "565-사출&RUBBER 업체 기준서", desc: "사출·러버 부품 관리 기준서" },
+      { name: "566-사출업체 Resin 관리", desc: "원재료(Resin) 승인 및 이력 관리" },
+      { name: "PCB QC 공정도", desc: "PCB 협력사 공정도 자료" },
+      { name: "검사 동영상", desc: "외주 부품 검사 방법 동영상" }
+    ]
+  },
+  {
+    name: "62-공정관리", desc: "라인 작업표준 및 일일 패트롤 점검",
+    children: [
+      { name: "624-작업표준", desc: "공정별 표준 작업 지도서" },
+      { name: "LINE PATROLL 일일점검", desc: "현장 라인 패트롤 일일 점검 기록" }
+    ]
+  },
+  {
+    name: "63-설비관리", desc: "계측기·지그 매뉴얼 및 시험 설비",
+    children: [
+      { name: "634-계측설비관리", desc: "계측 설비 대장 및 이력 관리" },
+      { name: "DATA LOGGER 사용설명서", desc: "데이터 로거 매뉴얼" },
+      { name: "WHEEL SHAFT JIG 설명서", desc: "지그 사용 및 점검 설명서" },
+      { name: "인쇄 마모성 TEST 동영상", desc: "인쇄 마모 시험 참고 영상" },
+      { name: "저기압챔버", desc: "저기압 챔버 운용 자료" },
+      { name: "카메라", desc: "검사 카메라 관련 자료" }
+    ]
+  },
+  {
+    name: "64-품질관리", desc: "품질시스템(HSMS), 클레임, CKD 및 회의록",
+    children: [
+      { name: "640-품질관리일반", desc: "품질관리 일반 행정 및 기준" },
+      { name: "642-품질비용관리", desc: "실패비용 및 품질비용 집계" },
+      { name: "643-품질향상활동", desc: "분임조 및 품질 개선 활동" },
+      { name: "644-품질보증 SYSTEM", desc: "품질경영시스템 규정 및 절차서" },
+      { name: "645-CLAIM 처리", desc: "고객 클레임 접수 및 대책서" },
+      { name: "646-CKD품 이력관리", desc: "해외 CKD 부품 품질 이력" },
+      { name: "647-품질 회의록", desc: "주간·월간 품질 회의록" },
+      { name: "648-HSMS관리", desc: "유해물질(HSMS) 관리 자료" },
+      { name: "ITEM별 협력사 중점 검사 항목 선정 및 관리 방안", desc: "중점 관리 항목 기준" },
+      { name: "M4-상품관련자료", desc: "M4 상품 품질 자료" },
+      { name: "보쉬 프로그램", desc: "보쉬 관련 프로그램 자료" }
+    ]
+  },
+  {
+    name: "65-시험검사", desc: "부품·제품 신뢰성 시험, 승인원 및 계측기 검교정",
+    children: [
+      { name: "1000_ISSUE 건", desc: "시험 중 발생 주요 이슈" },
+      { name: "100-부품 시험", desc: "단품 신뢰성 및 특성 시험" },
+      { name: "10-기준", desc: "시험검사 표준 및 규격 기준" },
+      { name: "1100_AQA 환경 개선", desc: "시험실 환경 개선 프로젝트" },
+      { name: "1200-Filed 및 고객 품질 이슈 검토", desc: "필드 이슈 재현 및 검증 시험" },
+      { name: "150-Software 시험", desc: "SW 기능 및 검증 시험" },
+      { name: "200-제품 시험", desc: "완제품 신뢰성 시험 성적서" },
+      { name: "2019 전략 수립_작업 중 폴더", desc: "시험 파트 전략 자료" },
+      { name: "20-업무 현황", desc: "시험실 주간/월간 업무 현황" },
+      { name: "300-(SAMPLE)검사", desc: "고객샘플 및 승인원 검토(AQA)" },
+      { name: "3000-마이그레이션 시험 전원 연결도", desc: "시험 설비 결선도" },
+      { name: "30-실패 사례 개선", desc: "시험 불합격 및 개선 사례" },
+      { name: "400-계측기 검교정", desc: "계측기 교정 성적서 및 일정" },
+      { name: "40-시험기획", desc: "신모델 시험 기획서" },
+      { name: "41-시험시간_시험기간 분석", desc: "시험 리드타임 분석 데이터" },
+      { name: "500-HCM", desc: "HCM 관련 시험 자료" },
+      { name: "600-고객 제출 승인원_사양서", desc: "고객사 제출용 승인원 및 사양서" },
+      { name: "700-외부기관 의뢰 건", desc: "공인시험기관 의뢰 및 성적서" },
+      { name: "800-시험장비.설비 구매건", desc: "신규 시험 설비 품의 및 사양" },
+      { name: "801-대외용 검사 시험 설비 현황", desc: "고객 감사 대응용 설비 리스트" },
+      { name: "900-시험원 출장 현황", desc: "시험원 출장 기록" },
+      { name: "90-시험실 온습도 체크", desc: "시험실 항온항습 점검 일지" },
+      { name: "9999-재택근무 작업 중_이남훈_202202~", desc: "개인 백업 폴더" },
+      { name: "검사 프로그램", desc: "시험 자동화 및 검사 프로그램" },
+      { name: "기타", desc: "시험검사 기타 자료" },
+      { name: "레이아웃", desc: "시험실 설비 배치도" },
+      { name: "배경화면", desc: "시험실 PC 공용 배경화면" },
+      { name: "승인원 개정의 건", desc: "승인원 리비전 변경 이력" },
+      { name: "쳄버실 체크리스트", desc: "챔버 가동 전후 점검표" }
+    ]
+  },
+  {
+    name: "66-출하검사", desc: "OQA 출하검사, 고객심사, 품질경고장 및 초품",
+    children: [
+      { name: "00-품질보증팀 업무보고", desc: "출하품질 파트 업무 보고" },
+      { name: "10_고객 공문", desc: "고객사 수발신 공식 공문" },
+      { name: "1000_고객 초품 시험기획", desc: "초도품 출하 시험 계획" },
+      { name: "100-출하검사", desc: "출하검사 성적서 및 기준" },
+      { name: "1100_세탁기 검사설계등록", desc: "세탁기 모델 검사 설계서" },
+      { name: "1200_교육훈련", desc: "검사원 교육 자료" },
+      { name: "1300_생산지이전", desc: "생산지 이관 품질 검증" },
+      { name: "1400_오성전자심사", desc: "고객사 정기 심사 대응 자료" },
+      { name: "1500_공정별 위험성평가 실시 결과 제출", desc: "안전·품질 위험성 평가" },
+      { name: "20_부품검사 설계서 검토", desc: "부품 검사 기준서 검토" },
+      { name: "200-출하검사 품질 현황", desc: "출하 불량률 및 통계 현황" },
+      { name: "2020년 Back up 문서", desc: "과거 백업 문서" },
+      { name: "300-출하검사 실행력", desc: "출하검사 준수율 점검" },
+      { name: "400_검토보고서", desc: "출하 이슈 검토 보고서" },
+      { name: "500_고객자료요청", desc: "고객 요청 품질 데이터 대응" },
+      { name: "600_고객심사, 공정점검", desc: "고객 Audit 및 라인 점검" },
+      { name: "700_품질경고장", desc: "품질경고장 발행 및 시정조치" },
+      { name: "800_출하품질보증파트 전략", desc: "OQA 파트 운영 전략" },
+      { name: "900_개인역량평가_OQA", desc: "검사원 역량 평가표" },
+      { name: "APQP", desc: "양산 전 품질 계획(APQP)" },
+      { name: "C302성능프로그램", desc: "C302 검사 프로그램" },
+      { name: "김고은 방", desc: "담당자 업무 폴더" },
+      { name: "모듈검사이력", desc: "모듈 단위 출하 검사 이력" },
+      { name: "진주호", desc: "담당자 업무 폴더" },
+      { name: "초도 품CHECK SHEET", desc: "초도품 출하 체크시트" },
+      { name: "출장자료", desc: "출장 복명 및 점검 자료" },
+      { name: "출하검사 Block", desc: "출하 정지(Block) 처리 이력" },
+      { name: "품질보증팀(권오영)", desc: "담당자 업무 폴더" },
+      { name: "해외역수입 출하검사 성적서", desc: "해외법인 반입 제품 검사 성적서" }
+    ]
+  },
+  {
+    name: "67-환경개선", desc: "현장 3정5S 및 환경 관리 기준",
+    children: [
+      { name: "현장 관리 기준", desc: "작업장 환경 및 정돈 관리 기준" }
+    ]
+  },
+  {
+    name: "68-LQC", desc: "공정품질(LQC), 협력사 QPA 진단 및 자격인증",
+    children: [
+      { name: "000_LQC 파일", desc: "LQC 파트 기본 운영 파일" },
+      { name: "01_공정불량 관리", desc: "라인 공정 불량 집계 및 대책" },
+      { name: "100_S801 WiFi Module 자료", desc: "WiFi 모듈 품질 관리 자료" },
+      { name: "200_GQA실 조직도 및 회칙", desc: "조직도 및 부서 회칙" },
+      { name: "24년 정기 협력사 진단(QPA,친환경)", desc: "협력사 정기 QPA·친환경 진단" },
+      { name: "400_검사기준서", desc: "공정 검사 기준서" },
+      { name: "600_출하검사원 자격 시험_적격성 평가", desc: "검사원 자격 인증 평가" },
+      { name: "700_협력사 진단 평가 자료", desc: "협력사 품질 진단 평가표" },
+      { name: "출하 성능 프로그램", desc: "성능 검사 소프트웨어" }
+    ]
+  }
+];
+</script>
+
+
+<script>
+const FOLDER_DATA_PART2 = [
+  {
+    name: "69-EMS", desc: "환경경영시스템(ISO14001) 매뉴얼 및 심사",
+    children: [
+      { name: "00.매뉴얼&규정", desc: "EMS 매뉴얼 및 사내 규정" },
+      { name: "01.운영조직", desc: "환경경영 추진 조직도" },
+      { name: "02.추진문서", desc: "환경 목표 및 추진 계획서" },
+      { name: "03.Audit", desc: "내부심사 및 사후심사 대응" },
+      { name: "09.인증서", desc: "ISO 인증서 사본" },
+      { name: "10.교육", desc: "환경경영 사내 교육 자료" },
+      { name: "100_참고 자료", desc: "법규 및 외부 참고 자료" },
+      { name: "99.기타", desc: "EMS 기타 문서" }
+    ]
+  },
+  {
+    name: "77-Field Claim 분석", desc: "시장 불량(FFR) 및 JIRA 이슈 분석",
+    children: [
+      { name: "100-URC JIRA ISSUE", desc: "URC 고객사 JIRA 이슈 추적" },
+      { name: "20-LG FFR 검토", desc: "LG전자 필드 불량률(FFR) 분석" },
+      { name: "50-기타 Buyer FFR 검토", desc: "기타 바이어 필드 클레임 검토" }
+    ]
+  },
+  {
+    name: "80-설계 표준화 관련 자료 모음", desc: "기구·구조 설계 표준화 및 개선 사례",
+    children: [
+      { name: "LCD 및 LCD체결부 구조 개건을 위한 자료", desc: "LCD 체결부 구조 개선 표준 자료" }
+    ]
+  },
+  {
+    name: "90-WHCS", desc: "WHCS(홈제어/리모컨 등) 모델별 품질 및 신뢰성",
+    children: [
+      { name: "DMS-100(B026)", desc: "모델별 품질 자료" },
+      { name: "DMS-1200(B018)", desc: "모델별 품질 자료" },
+      { name: "FCC CE 자료", desc: "해외 인증(FCC/CE) 성적서" },
+      { name: "KP-100(B027)", desc: "모델별 품질 자료" },
+      { name: "MC-70VC(B031)", desc: "모델별 품질 자료" },
+      { name: "MC-73CB(B032)", desc: "모델별 품질 자료" },
+      { name: "MC-75CD(B033)", desc: "모델별 품질 자료" },
+      { name: "MFS-8(B038)", desc: "모델별 품질 자료" },
+      { name: "MFSPOE-8(B038)", desc: "모델별 품질 자료" },
+      { name: "MRX-10(B026)", desc: "모델별 품질 자료" },
+      { name: "MS-780(B020)", desc: "모델별 품질 자료" },
+      { name: "MX-1200(A920)", desc: "모델별 품질 자료" },
+      { name: "MX-780", desc: "모델별 품질 자료" },
+      { name: "MXW-920", desc: "모델별 품질 자료" },
+      { name: "PIR-1(B028)", desc: "모델별 품질 자료" },
+      { name: "QA_ROOM_TEST", desc: "QA 룸 자체 테스트 결과" },
+      { name: "SNP-1(B026)", desc: "모델별 품질 자료" },
+      { name: "TC 모델 초도 양산 점검", desc: "초도 양산 라인 점검 보고" },
+      { name: "TC_TOTAL 검토", desc: "TC 시리즈 종합 품질 검토" },
+      { name: "TKP-2000", desc: "모델별 품질 자료" },
+      { name: "TRC-1280", desc: "모델별 품질 자료" },
+      { name: "URC_동영상", desc: "URC 제품 동작/불량 영상" },
+      { name: "WHCS_QA  팀장", desc: "팀장 관리 폴더" },
+      { name: "WHCS_제품신뢰성 계획서_이남훈", desc: "신뢰성 시험 계획서" },
+      { name: "ZR-01(B001)", desc: "모델별 품질 자료" },
+      { name: "ZR-1N", desc: "모델별 품질 자료" },
+      { name: "나무니자료실", desc: "참고 자료실" },
+      { name: "매직리모컨", desc: "매직리모컨 품질 자료" },
+      { name: "임시_WHCS_제품신뢰성 계획서_이남훈", desc: "임시 작업 폴더" },
+      { name: "해외 출장 관련 업무 폴더", desc: "해외 법인·출장 점검 자료" }
+    ]
+  },
+  {
+    name: "200-기타", desc: "과거 연도별 아카이브, 해외법인(인니/중국/멕시코) 및 참고자료",
+    children: [
+      { name: "000_임시_Barcode 라벨 부착(Lot 추적)", desc: "Lot 추적 바코드 관리" },
+      { name: "00-불량 사진", desc: "주요 불량 유형 사진 모음" },
+      { name: "00-잔업실적 관리", desc: "부서 잔업 실적" },
+      { name: "01_AQA", desc: "AQA 파트 참고 자료" },
+      { name: "01-전무님 보고자료", desc: "임원 보고용 발표 자료" },
+      { name: "02_IQA", desc: "수입검사(IQA) 자료" },
+      { name: "04_OQA", desc: "출하검사(OQA) 자료" },
+      { name: "05_기타", desc: "기타 참고 문서" },
+      { name: "05-해외 공장 신모델 품질 이슈 사항", desc: "해외 생산법인 신모델 이슈" },
+      { name: "08_물품관리", desc: "팀 비품 및 소모품 관리" },
+      { name: "1000-MR21 성능불량", desc: "MR21 성능 이슈 분석" },
+      { name: "10-사진자료", desc: "각종 행사 및 현장 사진" },
+      { name: "2018", desc: "2018년도 아카이브" },
+      { name: "2021년 주요 대책", desc: "2021년 품질 개선 대책서" },
+      { name: "335-2012년 상반기", desc: "과거 연도별 보관 폴더" },
+      { name: "336-2012년 하반기", desc: "과거 연도별 보관 폴더" },
+      { name: "337-2013년 상반기", desc: "과거 연도별 보관 폴더" },
+      { name: "338-2013년 하반기", desc: "과거 연도별 보관 폴더" },
+      { name: "339-2014년 하반기", desc: "과거 연도별 보관 폴더" },
+      { name: "350_QA 여사무원 업무메뉴얼", desc: "행정·사무 업무 매뉴얼" },
+      { name: "500-MX-780 LCD", desc: "MX-780 LCD 이슈 자료" },
+      { name: "800-UL 승인품 검사 결과", desc: "UL 안전규격 검사 결과" },
+      { name: "CrystalDiskInfo", desc: "디스크 점검 유틸리티" },
+      { name: "HKBasic", desc: "소프트웨어 자료" },
+      { name: "LED", desc: "LED 부품 관련 자료" },
+      { name: "LG U+ 이홍영과장님", desc: "고객사 담당자 관련 자료" },
+      { name: "LGE 발표 자료", desc: "LG전자 대응 발표 자료" },
+      { name: "OHCM", desc: "OHCM 관련 자료" },
+      { name: "Qwerty", desc: "키패드/리모컨 자료" },
+      { name: "UL 승인", desc: "UL 인증 관련 문서" },
+      { name: "고객별 제품 SPEC 비교", desc: "고객사별 사양 비교표" },
+      { name: "교육계획", desc: "사내외 교육 일정" },
+      { name: "기타", desc: "일반 기타 폴더" },
+      { name: "김인겸", desc: "담당자 자료" },
+      { name: "김인겸(인니)", desc: "인도네시아 법인 관련" },
+      { name: "김철규,이장석", desc: "담당자 자료" },
+      { name: "멕시코 출장", desc: "멕시코 법인 출장 자료" },
+      { name: "삼성에어컨", desc: "삼성 에어컨 모델 자료" },
+      { name: "새 폴더", desc: "미분류 폴더" },
+      { name: "새 폴더 (2)", desc: "미분류 폴더" },
+      { name: "세미콤 크리스탈 불량", desc: "크리스탈 소자 불량 분석" },
+      { name: "스캔_20220214", desc: "문서 스캔본" },
+      { name: "승인원및한도견본 대기현황", desc: "한도견본 및 승인원 현황" },
+      { name: "신장운", desc: "담당자 자료" },
+      { name: "웹 머신즈 품질계약서_1차", desc: "품질보증 계약서" },
+      { name: "이상묵", desc: "담당자 자료" },
+      { name: "인니", desc: "인도네시아 법인 품질 자료" },
+      { name: "인니 MR20 4M", desc: "인니 법인 4M 변경 관리" },
+      { name: "인니 사출 협력사 점검_박효열책임", desc: "인니 사출 업체 점검 보고" },
+      { name: "일반리모컨 비교자료", desc: "리모컨 사양 비교" },
+      { name: "자이로IC 임팩트라벨 검사", desc: "자이로센서 충격 라벨 검사" },
+      { name: "주간품질현황-백업", desc: "주간 보고 백업본" },
+      { name: "중국_Ecovadis", desc: "중국 법인 에코바디스 평가" },
+      { name: "최규성 임시 공유 파일", desc: "임시 공유 폴더" },
+      { name: "타고객 승인원", desc: "기타 고객사 승인원" },
+      { name: "팀장님 인니출장자료(141212)", desc: "과거 인니 출장 보고" },
+      { name: "품질 발표회", desc: "사내 품질 발표회 자료" },
+      { name: "품질 회의록", desc: "회의록 백업" },
+      { name: "품질개선 대책발표회 자료", desc: "대책발표회 PPT" },
+      { name: "품질점검", desc: "정기/수시 품질 점검" },
+      { name: "품질회의", desc: "품질 회의 자료" },
+      { name: "허양훈_임시", desc: "임시 폴더" }
+    ]
+  },
+  {
+    name: "300-문서수발", desc: "대외 발신·수신 공문 및 표준 보고 양식",
+    children: [
+      { name: "10-발신문서", desc: "외부 발송 공문 대장 및 사본" },
+      { name: "20-수신문서", desc: "외부 접수 공문 보관" },
+      { name: "30-기타", desc: "기타 수발신 문서" },
+      { name: "40_표준 보고 양식", desc: "팀 표준 보고서 템플릿" }
+    ]
+  },
+  {
+    name: "400-보고", desc: "임원보고, 일일업무보고, 6시그마 및 미결업무",
+    children: [
+      { name: "01_6시그마", desc: "6시그마 과제 추진 자료" },
+      { name: "02_미결 업무보고", desc: "미결 사항 추적 관리표" },
+      { name: "03_임원보고", desc: "경영진 정기/수시 보고서" },
+      { name: "04_레이아웃", desc: "공장 및 부서 배치도" },
+      { name: "05_본사", desc: "본사 관련 보고 및 협조 문서" },
+      { name: "06_코로나 확진자 동선", desc: "과거 방역 관리 기록" },
+      { name: "07_일일업무 보고", desc: "파트별 일일 업무 일지" },
+      { name: "100_기타", desc: "기타 보고 문서" },
+      { name: "임원보고_20240730", desc: "2024.07.30 임원보고 자료" }
+    ]
+  }
+];
+
+const ALL_FOLDERS = [...FOLDER_DATA_PART1, ...FOLDER_DATA_PART2];
+
+function toFileUrl(uncPath) {
+  return "file:///" + uncPath.replace(/^\\\\/, "//").replace(/\\/g, "/");
+}
+
+function showToast(msg) {
+  const t = document.getElementById("copy-toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+function copyFolderPath(uncPath) {
+  navigator.clipboard.writeText(uncPath).then(() => {
+    showToast("경로 복사됨: " + uncPath + " (탐색기 주소창에 붙여넣기)");
+  });
+}
+
+function renderTree(filterText = "") {
+  const mount = document.getElementById("folderTreeMount");
+  mount.innerHTML = "";
+  const q = filterText.trim().toLowerCase();
+
+  ALL_FOLDERS.forEach(group => {
+    const groupMatch = group.name.toLowerCase().includes(q) || (group.desc && group.desc.toLowerCase().includes(q));
+    const matchedChildren = group.children.filter(c =>
+      groupMatch || c.name.toLowerCase().includes(q) || (c.desc && c.desc.toLowerCase().includes(q))
+    );
+
+    if (q && matchedChildren.length === 0) return;
+
+    const card = document.createElement("div");
+    card.className = "tree-root-card" + (q ? " open" : "");
+
+    const groupPath = `${BASE_SERVER}\\${group.name}`;
+    const parentEl = document.createElement("div");
+    parentEl.className = "tree-parent";
+    parentEl.innerHTML = `
+      <div class="tree-parent-left">
+        <span class="tree-arrow">▶</span>
+        <span>📁 ${group.name}</span>
+        ${group.desc ? `<span class="tree-desc-badge">- ${group.desc}</span>` : ""}
+      </div>
+      <div>
+        <a href="${toFileUrl(groupPath)}" class="copy-mini-btn" onclick="event.stopPropagation(); copyFolderPath('${groupPath.replace(/\\/g, "\\\\")}')">상위폴더 열기</a>
+      </div>
+    `;
+    parentEl.addEventListener("click", () => card.classList.toggle("open"));
+
+    const childWrap = document.createElement("div");
+    childWrap.className = "tree-children";
+
+    matchedChildren.forEach(child => {
+      const fullPath = `${BASE_SERVER}\\${group.name}\\${child.name}`;
+      const escapedPath = fullPath.replace(/\\/g, "\\\\");
+      const item = document.createElement("div");
+      item.className = "tree-item";
+      item.innerHTML = `
+        <div class="tree-item-info">
+          <a href="${toFileUrl(fullPath)}" class="tree-item-link" onclick="copyFolderPath('${escapedPath}')">📂 ${child.name}</a>
+          ${child.desc ? `<span class="tree-item-desc">${child.desc}</span>` : ""}
+        </div>
+        <button type="button" class="copy-mini-btn" onclick="copyFolderPath('${escapedPath}')">경로복사</button>
+      `;
+      childWrap.appendChild(item);
+    });
+
+    card.appendChild(parentEl);
+    card.appendChild(childWrap);
+    mount.appendChild(card);
+  });
+}
+
+function toggleAllFolders(open) {
+  document.querySelectorAll(".tree-root-card").forEach(c => {
+    if (open) c.classList.add("open");
+    else c.classList.remove("open");
+  });
+}
+
+document.getElementById("folderSearchInput").addEventListener("input", e => renderTree(e.target.value));
+renderTree();
+
+const postBody = document.querySelector('.post-body');
+if (postBody && postBody.parentElement) {
+  Array.from(postBody.parentElement.children).forEach(el => {
+    if (el !== postBody) el.style.display = 'none';
+  });
+}
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+  /* 1. 블로그스팟 테마 외곽 요소, 사이드바, 최상단 헤더/공유 아이콘 숨김 */
+  body > *:not(.page),
+  header, nav, aside, footer,
+  .bg-photo-container, .bg-photo-overlay,
+  .sidebar-container, .centered-top-container,
+  .centered-top-placeholder,
+  .post-header, .post-footer, .post-bottom,
+  .post-share-buttons, .sharing, .sharing-button,
+  .comments, #comments, .blog-pager, .breadcrumbs,
+  h1.post-title, h3.post-title,
+  .post-bottom svg,
+  .sharing svg {
+    display: none !important;
+  }
+
+  /* 2. 화면 전체 배경(#181818) 통일 및 테마 가로 폭 제한 해제 */
+  html, body, .page, .page_body, .main-inner, 
+  main, .centered-bottom, .centered, .columns, 
+  .column-center-outer, .column-center-inner, 
+  .blog-posts, .post-wrapper, .post-outer-container, 
+  .post-outer, .post, article {
+    background-color: #181818 !important;
+    background-image: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* 3. 본문 가로 폭 확장 및 상단 패딩 제거 */
+  .post-body {
+    max-width: 96% !important;
+    width: 96% !important;
+    margin: 0 auto !important;
+    padding: 0 20px 45px !important; /* 상단 여백 0으로 제거 */
+    box-sizing: border-box !important;
+  }
+
+  .post-body > div,
+  .post-body > section,
+  .post-body > main,
+  .post-body table {
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 3-1. 트리 컨테이너 및 헤더 상단 불필요한 여백 제거 */
+  .tree-container {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  .tree-header {
+    margin-top: 0 !important;
+    padding-top: 20px !important; /* 화면 최상단과 제목 사이 최소 여백 (완전히 밀착하려면 0px로 변경) */
+  }
+
+  /* 4. 메인 제목(QA Workspace) 원래 서체 유지 및 여백 확보 */
+  .tree-header h2 {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    margin-top: 0 !important;
+    margin-bottom: 20px !important;
+    line-height: 1.3 !important;
+  }
+
+  /* 5. QA Workspace를 제외한 나머지 영역에 지정 폰트 적용 */
+  .tree-header p,
+  .tree-container, .tree-container *,
+  #folderTreeMount, #folderTreeMount *,
+  #copy-toast {
+    font-family: "Poppins", "Nanum Gothic", "맑은 고딕", "Malgun Gothic", sans-serif !important;
+  }
+
+  /* 6. 하위 폴더 링크의 불필요한 박스·테두리 제거 및 순수 흰색 + 볼드 적용 */
+  #folderTreeMount a:not([class*="btn"]):not([class*="button"]),
+  #folderTreeMount a:not([class*="btn"]):not([class*="button"]) * {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+  }
+
+  /* 7. 최상위 폴더(00-경영일반 등) 및 모든 폴더 제목 순수 흰색 + 볼드 통일 */
+  .post-body strong,
+  .post-body b,
+  #folderTreeMount [class*="title"],
+  #folderTreeMount [class*="name"],
+  #folderTreeMount [class*="folder"],
+  #folderTreeMount [class*="header"] span:not([class*="desc"]):not([class*="arrow"]):not([class*="toggle"]) {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-weight: 700 !important;
+  }
+
+  /* 8. 최상위 폴더 좌측 화살표(▼/▶) 차분한 회색(#888888) 복구 */
+  #folderTreeMount [class*="arrow"],
+  #folderTreeMount [class*="toggle"],
+  #folderTreeMount [class*="caret"] {
+    display: inline-block !important;
+    color: #888888 !important;
+    -webkit-text-fill-color: #888888 !important;
+    font-weight: 400 !important;
+  }
+
+  /* 9. 상단 부제목 및 폴더 옆 설명 문구 회색 톤(#999999) 통일 */
+  .tree-header p,
+  #folderTreeMount [class*="desc"],
+  #folderTreeMount [class*="info"] {
+    color: #999999 !important;
+    -webkit-text-fill-color: #999999 !important;
+    font-weight: 400 !important;
+  }
+
+  /* 10. 검색창 스타일 */
+  .tree-search {
+    background-color: #212121 !important;
+    border: 1px solid #333333 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-weight: 400 !important;
+  }
+  .tree-search::placeholder {
+    color: #777777 !important;
+    -webkit-text-fill-color: #777777 !important;
+  }
+
+  /* 11. 실제 버튼(모두 펼치기, 상위폴더 열기, 경로복사 등)만 박스 스타일 유지 */
+  .tree-btn,
+  .post-body button,
+  .post-body button *,
+  #folderTreeMount button,
+  #folderTreeMount button *,
+  #folderTreeMount a[class*="btn"],
+  #folderTreeMount a[class*="btn"] *,
+  #folderTreeMount [class*="btn"],
+  #folderTreeMount [class*="btn"] * {
+    background-color: #242424 !important;
+    border: 1px solid #383838 !important;
+    color: #e5e5e5 !important;
+    -webkit-text-fill-color: #e5e5e5 !important;
+    font-weight: 400 !important;
+  }
+</style>
+
+
+
+
+
+<script>
+  (function() {
+    // 1. Google Fonts(Poppins & Nanum Gothic) 로드
+    var d = ['https:/', '/fonts', '.google', 'apis.com', '/css2?family=Nanum+Gothic:wght@400;700&family=Poppins:wght@400;600;700&display=swap'].join('');
+    if (!document.getElementById('qa-workspace-font')) {
+      var link = document.createElement('link');
+      link.id = 'qa-workspace-font';
+      link.rel = 'stylesheet';
+      link.href = d;
+      document.head.appendChild(link);
+    }
+
+    // 2. 지정 폰트, 최상위/하위 폴더명 볼드, 설명 문구 회색 톤 강제 적용
+    var targetFont = '"Poppins", "Nanum Gothic", "맑은 고딕", "Malgun Gothic", sans-serif';
+    function forceStyle() {
+      var targets = document.querySelectorAll('.tree-header p, .tree-container, .tree-container *, #folderTreeMount, #folderTreeMount *, #copy-toast');
+      targets.forEach(function(el) {
+        el.style.setProperty('font-family', targetFont, 'important');
+      });
+
+      // 최상위 폴더(📁 00-경영일반 등) 및 하위 폴더 제목 모두 순수 흰색 + 볼드(700) 강제 적용
+      var allLeaf = document.querySelectorAll('#folderTreeMount span, #folderTreeMount div, #folderTreeMount strong, #folderTreeMount b, #folderTreeMount a:not([class*="btn"])');
+      allLeaf.forEach(function(el) {
+        // 하위 자식 태그가 없는 실제 텍스트 노드 요소만 검사
+        if (el.children.length > 0 && el.tagName !== 'A') return;
+
+        var cls = (el.className || '').toString();
+        var txt = (el.textContent || '').trim();
+
+        // 화살표, 설명(- 로 시작), 버튼 텍스트는 제외
+        if (cls.indexOf('arrow') !== -1 || cls.indexOf('toggle') !== -1 || cls.indexOf('desc') !== -1 || cls.indexOf('btn') !== -1) {
+          return;
+        }
+        if (txt === '▼' || txt === '▶' || txt === '상위폴더 열기' || txt === '경로복사' || txt.indexOf('- ') === 0) {
+          return;
+        }
+
+        // 앞의 폴더 이모지(📁 등)와 공백을 제거한 순수 텍스트 기준으로 검사
+        var cleanTxt = txt.replace(/^[^\w가-힣]+/, '');
+
+        if (/^\d{2,4}[-_]/.test(cleanTxt) || el.tagName === 'A' || el.tagName === 'STRONG' || el.tagName === 'B') {
+          el.style.setProperty('background', 'transparent', 'important');
+          el.style.setProperty('border', 'none', 'important');
+          el.style.setProperty('color', '#ffffff', 'important');
+          el.style.setProperty('-webkit-text-fill-color', '#ffffff', 'important');
+          el.style.setProperty('font-weight', '700', 'important');
+        }
+      });
+
+      // 설명 문구(- 팀 기본 방침..., 연간 품질 방침 표지 자료 등) 회색(#999999) + 일반 굵기(400) 유지
+      var descs = document.querySelectorAll('#folderTreeMount [class*="desc"]');
+      descs.forEach(function(el) {
+        el.style.setProperty('color', '#999999', 'important');
+        el.style.setProperty('-webkit-text-fill-color', '#999999', 'important');
+        el.style.setProperty('font-weight', '400', 'important');
+      });
+    }
+
+    forceStyle();
+    document.addEventListener('DOMContentLoaded', function() {
+      forceStyle();
+      if (typeof toggleAllFolders === 'function') {
+        toggleAllFolders(true);
+      }
+    });
+    window.addEventListener('load', forceStyle);
+
+    var observer = new MutationObserver(forceStyle);
+    observer.observe(document.body, { childList: true, subtree: true });
+  })();
+</script>
+
+
+
+<style>
+  /* 기존 스타일은 그대로 두고, 아래 모바일 반응형 CSS만 <style> 맨 아래에 추가하세요 */
+
+  @media (max-width: 768px) {
+    /* 1. 모바일 좌우 여백 최적화 (96% -> 100%, 패딩 축소) */
+    .post-body {
+      max-width: 100% !important;
+      width: 100% !important;
+      padding: 0 12px 40px !important;
+    }
+
+    .tree-header {
+      padding-top: 16px !important;
+    }
+
+    .tree-header h2 {
+      font-size: 36px !important;
+      margin-bottom: 10px !important;
+    }
+
+    .tree-header p {
+      font-size: 13px !important;
+      word-break: keep-all !important;
+    }
+
+    /* 2. 상단 검색창 및 컨트롤 버튼 모바일 정렬 */
+    .tree-controls,
+    .tree-toolbar,
+    .tree-search-wrap {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 8px !important;
+    }
+
+    .tree-search {
+      width: 100% !important;
+      flex: 1 1 100% !important;
+      font-size: 14px !important;
+    }
+
+    .tree-btn {
+      flex: 1 1 auto !important;
+      text-align: center !important;
+      white-space: nowrap !important;
+      padding: 8px 10px !important;
+      font-size: 12.5px !important;
+    }
+
+    /* 3. 최상위 폴더 카드 헤더 세로 배치 (폴더명 잘림 & 버튼 찌그러짐 방지) */
+    #folderTreeMount [class*="header"],
+    #folderTreeMount [class*="group-head"],
+    #folderTreeMount [class*="parent"] {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      gap: 6px !important;
+      padding: 12px !important;
+    }
+
+    /* 폴더명 한 줄 고정 (00-경영일반, 43-개발 등 글자 깨짐 방지) */
+    #folderTreeMount [class*="header"] span:not([class*="desc"]):not([class*="arrow"]):not([class*="toggle"]),
+    #folderTreeMount [class*="title"],
+    #folderTreeMount [class*="name"] {
+      white-space: nowrap !important;
+      word-break: keep-all !important;
+      font-size: 14.5px !important;
+    }
+
+    /* 폴더 설명 문구(- 팀 기본 방침...)는 다음 줄로 자연스럽게 내려서 전체 폭 사용 */
+    #folderTreeMount [class*="desc"],
+    #folderTreeMount [class*="info"] {
+      flex: 1 1 100% !important;
+      width: 100% !important;
+      order: 3 !important;
+      font-size: 12.5px !important;
+      line-height: 1.4 !important;
+      padding-left: 18px !important;
+      margin-top: 2px !important;
+      word-break: keep-all !important;
+    }
+
+    /* 4. '상위폴더 열기', '경로복사' 버튼 줄바꿈 금지 및 우측 정렬 */
+    #folderTreeMount button,
+    #folderTreeMount a[class*="btn"],
+    #folderTreeMount [class*="btn"] {
+      white-space: nowrap !important;
+      word-break: keep-all !important;
+      flex-shrink: 0 !important;
+      margin-left: auto !important;
+      padding: 5px 10px !important;
+      font-size: 12px !important;
+      order: 2 !important;
+    }
+
+    /* 5. 하위 트리 리스트 좌측 들여쓰기 축소 (모바일 가로 공간 확보) */
+    #folderTreeMount ul,
+    #folderTreeMount [class*="children"],
+    #folderTreeMount [class*="sub"] {
+      padding-left: 14px !important;
+    }
+  }
+</style>
+
