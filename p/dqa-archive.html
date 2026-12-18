@@ -1,0 +1,792 @@
+<style>
+/* 블로그 전체 상단 헤더(메뉴바, 로고) 및 하단 푸터 완전 숨김 */
+  header, #header, #header-wrapper, .header-wrapper, .header-outer, .navbar, #navbar,
+  .tabs-outer, .tabs-inner, .PageList, #PageList1, nav, .nav-wrapper, .site-header,
+  footer, #footer, #footer-wrapper, .footer-wrapper, .footer-outer, .site-footer,
+  .attribution, #Attribution1, .blog-pager, #blog-pager {
+    display: none !important;
+  }
+</style>
+
+
+<style>
+  /* 1. 블로그 기본 UI(제목, 날짜, 사이드바, 댓글 등) 완전 숨김 및 풀와이드 레이아웃 */
+  .breadcrumbs, #Blog1 .post-title, #Blog1 h1, #Blog1 h2.post-title, #Blog1 h3.post-title,
+  .post-header, .post-meta, .post-info, .post-byline, .byline, .post-footer, .comments, #sidebar-wrapper, aside {
+    display: none !important;
+  }
+  .main-wrapper, .content-wrapper, .container, #main, .main, .blog-posts, .post-outer, .post, .hentry, article {
+    width: 100% !important; max-width: 1200px !important; margin: 0 auto !important; padding: 0 !important;
+    background: transparent !important; box-shadow: none !important; border: none !important; float: none !important;
+  }
+
+  /* 2. 페이지 상단 헤더 영역 */
+  .dqa-page-header {
+    display: block !important;
+    text-align: center;
+    padding: 125px 20px 55px;
+  }
+  @media (max-width: 980px) {
+    .dqa-page-header { padding: 80px 20px 45px; }
+  }
+  @media (max-width: 580px) {
+    .dqa-page-header { padding: 65px 16px 35px !important; }
+  }
+
+  /* 영문 캘리그라피 타이틀 - 라이트 모드 */
+  #dqa-directory-top h2.dqa-custom-title {
+    font-family: 'Kaushan Script', cursive !important;
+    font-style: normal !important;
+    font-weight: 400 !important;
+    font-size: 46px !important;
+    letter-spacing: 0.04em !important;
+    text-transform: none !important;
+    color: #1d1d1f !important;
+    line-height: 1.2 !important;
+    margin: 0 0 12px 0 !important;
+  }
+
+  /* 영문 캘리그라피 타이틀 - 다크 모드(.darkTheme) */
+  body.darkTheme #dqa-directory-top h2.dqa-custom-title,
+  html.darkTheme #dqa-directory-top h2.dqa-custom-title,
+  .darkTheme #dqa-directory-top h2.dqa-custom-title {
+    color: #f3efe6 !important;
+  }
+
+  .dqa-page-header p {
+    font-size: 1.02rem !important;
+    color: inherit !important;
+    opacity: 0.75 !important;
+    margin: 0 !important;
+  }
+
+  /* 3. DQA 업무 디렉토리 리스트 스타일 */
+  .dqa-dashboard-wrap {
+    max-width: 1040px;
+    margin: 0 auto 90px;
+    padding: 0 28px;
+    font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", sans-serif;
+    color: inherit;
+    line-height: 1.5;
+    box-sizing: border-box;
+  }
+  @media (max-width: 580px) {
+    .dqa-dashboard-wrap { padding: 0 20px; margin-bottom: 60px; }
+  }
+
+  .dqa-section-group { margin-bottom: 42px; }
+
+  .dqa-group-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #444;
+    margin-bottom: 12px;
+    padding-left: 4px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .dqa-group-title::before {
+    content: "";
+    display: inline-block;
+    width: 3px;
+    height: 14px;
+    background-color: #666;
+    border-radius: 2px;
+  }
+
+  .dqa-list-card {
+    border-top: 1px solid rgba(130, 130, 130, 0.28);
+    border-bottom: 1px solid rgba(130, 130, 130, 0.28);
+  }
+
+  .dqa-row {
+    display: flex;
+    align-items: center;
+    padding: 15px 14px;
+    border-bottom: 1px solid rgba(130, 130, 130, 0.14);
+    transition: background-color 0.18s ease;
+    gap: 24px;
+  }
+
+  .dqa-row:last-child { border-bottom: none; }
+  .dqa-row:hover { background-color: rgba(130, 130, 130, 0.06); }
+
+  .dqa-item-name {
+    flex: 0 0 195px;
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #1f1f1f;
+  }
+
+  .dqa-item-path { flex: 1; min-width: 0; }
+
+  .dqa-item-path a {
+    display: inline-block;
+    font-size: 13.5px;
+    font-family: "Consolas", "Malgun Gothic", monospace;
+    color: #555555;
+    text-decoration: none;
+    word-break: break-all;
+    transition: color 0.15s ease;
+  }
+
+  .dqa-item-path a:hover {
+    color: #000000;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* 다크모드(.darkTheme) 대응 */
+  .darkTheme .dqa-group-title { color: #b5b0a6; }
+  .darkTheme .dqa-group-title::before { background-color: #9e998f; }
+  .darkTheme .dqa-item-name { color: #f3efe6; }
+  .darkTheme .dqa-item-path a { color: #a8a49c; }
+  .darkTheme .dqa-item-path a:hover { color: #ffffff; }
+
+  /* 모바일 반응형 처리 */
+  @media (max-width: 680px) {
+    .dqa-row { flex-direction: column; align-items: flex-start; gap: 5px; padding: 14px 10px; }
+    .dqa-item-name { flex: none; font-size: 14px; }
+    .dqa-item-path a { font-size: 12.5px; }
+  }
+</style>
+
+<script>
+  (function() {
+    var d = ['https:/', '/fonts', '.google', 'apis.com', '/css2?family=Kaushan+Script&display=swap'].join('');
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = d;
+    document.head.appendChild(link);
+  })();
+</script>
+
+<div class="dqa-page-header" id="dqa-directory-top">
+  <h2 class="dqa-custom-title">DQA Archive</h2>
+  <p>품질보증 및 연구소 의뢰 업무 관련 공유 폴더 디렉토리</p>
+</div>
+
+
+<!--본문 디렉토리 리스트-->
+<div class="dqa-dashboard-wrap">
+
+  <!--상단 연동 안내 배너-->
+  <div style="align-items: center; background: rgba(130, 130, 130, 0.05); border-radius: 8px; border: 1px solid rgba(130, 130, 130, 0.25); display: flex; flex-wrap: wrap; font-size: 14px; gap: 12px; justify-content: space-between; margin-bottom: 36px; padding: 14px 20px;">
+    <span>💡 전체 품질보증팀 폴더 구조 확인 및 브라우저 초기 설정</span>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+      <a href="/p/qa-workspace.html" style="border-radius: 6px; border: 1px solid rgba(130, 130, 130, 0.35); color: inherit; display: inline-block; font-size: 13px; font-weight: 700; padding: 6px 14px; text-decoration: none;">📂 QA Workspace 전체 맵</a>
+      <a href="/p/folder-setup-guide.html" style="border-radius: 6px; border: 1px solid rgba(130, 130, 130, 0.35); color: inherit; display: inline-block; font-size: 13px; font-weight: 700; padding: 6px 14px; text-decoration: none;">⚙ 탐색기 설정 가이드 →</a>
+    </div>
+  </div>
+
+
+  <!--1. 연간 관리-->
+  <div class="dqa-section-group">
+    <div class="dqa-group-title">연간 관리</div>
+    <div class="dqa-list-card">
+      <div class="dqa-row">
+        <div class="dqa-item-name">품질 전략</div>
+        <div class="dqa-item-path">
+          <a href="file://///histar_file/품질보증팀/01-경영계획/014-방침계획/30-품질전략/">\\histar_file\품질보증팀\01-경영계획\014-방침계획\30-품질전략\</a>
+        </div>
+      </div>
+      
+    
+    </div>
+  </div>
+
+  <!--2. 월간 관리-->
+  <div class="dqa-section-group">
+    <div class="dqa-group-title">월간 관리</div>
+    <div class="dqa-list-card">
+      <div class="dqa-row">
+        <div class="dqa-item-name">교육 일지</div>
+        <div class="dqa-item-path">
+          <a href="file://///histar_file/품질보증팀/01-경영계획/17-교육훈련/200-교육일지/">\\histar_file\품질보증팀\01-경영계획\17-교육훈련\200-교육일지\</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--3. DQA 2주 관리-->
+  <div class="dqa-section-group">
+    <div class="dqa-group-title">DQA 2주 관리</div>
+    <div class="dqa-list-card">
+      <div class="dqa-row">
+        <div class="dqa-item-name">DQA 실적보고</div>
+        <div class="dqa-item-path">
+          <a href="file://///histar_file/품질보증팀/43-개발/02_Q-Gate 실적/101_DQA주간실적보고/">\\histar_file\품질보증팀\43-개발\02_Q-Gate 실적\101_DQA주간실적보고\</a>
+        </div>
+      </div>
+      <div class="dqa-row">
+        <div class="dqa-item-name">DQA 수시관리</div>
+        <div class="dqa-item-path">
+          <a href="file://///histar_file/품질보증팀/43-개발/02_Q-Gate 실적/102_KPI업적_연구소 Q-Gate/102_KPI업적_5_Q-Gate 고객샘플(제품검토의뢰서)/">\\histar_file\품질보증팀\43-개발\02_Q-Gate 실적\102_KPI업적_연구소 Q-Gate\102_KPI업적_5_Q-Gate 고객샘플(제품검토의뢰서)\</a>
+        </div>
+      </div>
+      <div class="dqa-row">
+        <div class="dqa-item-name">DQA 수시관리_raw</div>
+        <div class="dqa-item-path">
+          <a href="file://///histar_file/품질보증팀/43-개발/02_Q-Gate 실적/102_KPI업적_연구소 Q-Gate/102_KPI업적_5_Q-Gate 고객샘플(제품검토의뢰서)/08_제품검토 점검결과/2026년/">\\histar_file\품질보증팀\43-개발\02_Q-Gate 실적\102_KPI업적_연구소 Q-Gate\102_KPI업적_5_Q-Gate 고객샘플(제품검토의뢰서)\08_제품검토 점검결과\2026년\</a>
+        </div>
+      </div>
+      <div class="dqa-row">
+        <div class="dqa-item-name">연구개발회의</div>
+        <div class="dqa-item-path">
+          <a href="file://///histar_rnd2/31_프로젝트 관리/▣ RI-19_연구개발 회의/">\\histar_rnd2\31_프로젝트 관리\▣ RI-19_연구개발 회의\</a>
+        </div>
+      </div>
+      <div class="dqa-row">
+        <div class="dqa-item-name">AQA 샘플_ekp</div>
+        <div class="dqa-item-path">
+          <a href="http://ekp.ohsunghq.co.kr/G/G1/G161000/Shared Documents/" target="_blank">http://ekp.ohsunghq.co.kr/G/G1/G161000/Shared Documents/</a>
+        </div>
+      </div>
+      <div class="dqa-row">
+        <div class="dqa-item-name">AQA 샘플_server</div>
+        <div class="dqa-item-path">
+          <a href="file://///histar_file/품질보증팀/65-시험검사/50-고객샘플 및 승인원 검토">\\histar_file\품질보증팀\65-시험검사\50-고객샘플 및 승인원 검토\</a>
+        </div>
+      </div>
+      <div class="dqa-row">
+        <div class="dqa-item-name">글로벌 주간보고</div>
+        <div class="dqa-item-path">
+          <a href="file://///histar_file/99-홈넷공통/00-04-품질회의/00-Global 품질 회의/02-주간 품질 회의/2026">\\histar_file\99-홈넷공통\00-04-품질회의\00-Global 품질 회의\02-주간 품질 회의\2026\</a>
+        </div>
+      </div>
+      <div class="dqa-row">
+        <div class="dqa-item-name">인정시험</div>
+        <div class="dqa-item-path">
+          <a href="file://///histar_file/품질보증팀/65-시험검사/">\\histar_file\품질보증팀\65-시험검사\</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--4. 연구소 의뢰-->
+  <div class="dqa-section-group">
+    <div class="dqa-group-title">연구소 의뢰</div>
+    <div class="dqa-list-card">
+      <div class="dqa-row">
+        <div class="dqa-item-name">인정시험_AQA 공유</div>
+        <div class="dqa-item-path">
+          <a href="file://///Histar_file/99-홈넷공통/90-품질보증팀_공유/01_AQA/AQA Part_공유/2026/">\\Histar_file\99-홈넷공통\90-품질보증팀_공유\01_AQA\AQA Part_공유\2026\</a>
+        </div>
+      </div>
+      <div class="dqa-row">
+        <div class="dqa-item-name">승인원_검사의뢰</div>
+        <div class="dqa-item-path">
+          <a href="file://///Histar_file/99-홈넷공통/90-품질보증팀_공유/01_AQA/AQA Part_공유/2026/00_승인원_검사의뢰건/">\\Histar_file\99-홈넷공통\90-품질보증팀_공유\01_AQA\AQA Part_공유\2026\00_승인원_검사의뢰건\</a>
+        </div>
+      </div>
+      <div class="dqa-row">
+        <div class="dqa-item-name">고객샘플_연구소</div>
+        <div class="dqa-item-path">
+          <a href="file://///histar_file/99-홈넷공통/00-03 제품검토의뢰서(고객발송용)_승인원/10.승인원/">\\histar_file\99-홈넷공통\00-03 제품검토의뢰서(고객발송용)_승인원\10.승인원\</a>
+        </div>
+      </div>
+      <div class="dqa-row">
+        <div class="dqa-item-name">개발보고_연구소</div>
+        <div class="dqa-item-path">
+          <a href="file://///histar_file/품질보증팀/43-개발/02_Q-Gate 실적/102_KPI업적_연구소 Q-Gate/101_KPI업적_4_Q-Gate 프로젝트 Checklist/">\\histar_file\품질보증팀\43-개발\02_Q-Gate 실적\102_KPI업적_연구소 Q-Gate\101_KPI업적_4_Q-Gate 프로젝트 Checklist\</a>
+        </div>
+      </div>
+      <div class="dqa-row">
+        <div class="dqa-item-name">SW규격시방_생기점검시트</div>
+        <div class="dqa-item-path">
+          <a href="file://///histar_rnd2/31_프로젝트 관리/053_생기팀 지그 점검시트/01_성능지그 Checksheet/">\\histar_rnd2\31_프로젝트 관리\053_생기팀 지그 점검시트\01_성능지그 Checksheet\</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <!--5. 관리 부서-->
+  <div class="dqa-section-group">
+    <div class="dqa-group-title">관리 부서</div>
+    <div class="dqa-list-card">
+      <div class="dqa-row">
+        <div class="dqa-item-name">전산_downloads</div>
+        <div class="dqa-item-path">
+          <a href="file://///histar_server\downlods">\\histar_server\downlods\</a>
+        </div>
+      </div>
+      <div class="dqa-row">
+        <div class="dqa-item-name">전산_프린터 드라이버</div>
+        <div class="dqa-item-path">
+          <a href="file://///histar_server\driver">\\histar_server\driver\</a>
+        </div>
+      </div>
+      <div class="dqa-row">
+        <div class="dqa-item-name">전산_SW점검</div>
+        <div class="dqa-item-path">
+          <a href="file://///histar_file\sw점검">\\histar_file\sw점검\</a>
+        </div>
+      </div>      
+      <div class="dqa-row">
+        <div class="dqa-item-name">총무_공용폴더</div>
+        <div class="dqa-item-path">
+          <a href="file://///histar_file\총무공용폴더">\\histar_file\총무공용폴더\</a>
+        </div>
+      </div>      
+    
+      
+    </div>
+  </div>  
+  
+
+  
+  <!--6. 공통 사항-->
+  <div class="dqa-section-group">
+    <div class="dqa-group-title">공통 사항</div>
+    <div class="dqa-list-card">
+      
+      <div class="dqa-row">
+        <div class="dqa-item-name">표준화_업무 표준화 프로젝트(본사)</div>
+        <div class="dqa-item-path">
+          <a href="file://///histar_file\2018-업무 표준화 프로젝트(본사)">\\histar_file\2018-업무 표준화 프로젝트(본사)\</a>
+        </div>
+      </div>      
+      <div class="dqa-row">
+        <div class="dqa-item-name">홈넷공통</div>
+        <div class="dqa-item-path">
+          <a href="file://///histar_file\99-홈넷공통">\\histar_file\99-홈넷공통\</a>
+        </div>
+      </div>
+      <div class="dqa-row">
+        <div class="dqa-item-name">홈페이지 개발</div>
+        <div class="dqa-item-path">
+          <a href="file://///histar_file\10_홈페이지개발">\\histar_file\10_홈페이지개발\</a>
+        </div>
+      </div>
+     
+      
+    </div>
+  </div>   
+
+  
+  <!--7. 연구소-->
+  <div class="dqa-section-group">
+    <div class="dqa-group-title">연구소</div>
+    <div class="dqa-list-card">
+      
+      <div class="dqa-row">
+        <div class="dqa-item-name">기구개발</div>
+        <div class="dqa-item-path">
+          <a href="file://///histar_rnd2\03_기구개발">\\histar_rnd2\03_기구개발\</a>
+        </div>
+      </div>      
+      
+      <div class="dqa-row">
+        <div class="dqa-item-name">(구)회로 개발</div>
+        <div class="dqa-item-path">
+          <a href="file://///histar_rnd2\09_HW개발">\\histar_rnd2\09_HW개발\</a>
+        </div>
+      </div>
+      
+      <div class="dqa-row">
+        <div class="dqa-item-name">회로 개발</div>
+        <div class="dqa-item-path">
+          <a href="file://///histar_rnd2\12_HW">\\histar_rnd2\12_HW\</a>
+        </div>
+      </div> 
+      
+      <div class="dqa-row">
+        <div class="dqa-item-name">회로-SW 공용</div>
+        <div class="dqa-item-path">
+          <a href="file://///histar_rnd2\21_HW_SW_공용">\\histar_rnd2\21_HW_SW_공용\</a>
+        </div>
+      </div>         
+      
+      
+      <div class="dqa-row">
+        <div class="dqa-item-name">각종 데이터시트</div>
+        <div class="dqa-item-path">
+          <a href="file://///histar_rnd2\07_연구6팀">\\histar_rnd2\07_연구6팀\</a>
+        </div>
+      </div>
+
+      
+
+      
+      <div class="dqa-row">
+        <div class="dqa-item-name">생산기술</div>
+        <div class="dqa-item-path">
+          <a href="file://///histar_rnd2\15_생산기술">\\histar_rnd2\15_생산기술\</a>
+        </div>
+      </div>      
+
+      
+      
+      <div class="dqa-row">
+        <div class="dqa-item-name">DQA</div>
+        <div class="dqa-item-path">
+          <a href="file://///histar_rnd2\16_DQA">\\histar_rnd2\16_DQA\</a>
+        </div>
+      </div>    
+      
+      
+      
+   
+      
+      <div class="dqa-row">
+        <div class="dqa-item-name">프로젝트 관리</div>
+        <div class="dqa-item-path">
+          <a href="file://///histar_rnd2\31_프로젝트 관리">\\histar_rnd2\31_프로젝트 관리\</a>
+        </div>
+      </div>      
+      
+      <div class="dqa-row">
+        <div class="dqa-item-name">원가검토_개발검토보고서</div>
+        <div class="dqa-item-path">
+          <a href="file://///histar_rnd2\33_개발검토보고서">\\histar_rnd2\33_개발검토보고서\</a>
+        </div>
+      </div>      
+      
+      
+     <div class="dqa-row">
+        <div class="dqa-item-name">자동차전장</div>
+        <div class="dqa-item-path">
+          <a href="file://///histar_rnd2\13_EU팀">\\histar_rnd2\13_EU팀\</a>
+        </div>
+      </div>
+     
+      
+    </div>
+  </div>     
+  
+  
+  
+</div>
+
+<script>
+  const postBody = document.querySelector('.post-body');
+  if (postBody && postBody.parentElement) {
+    Array.from(postBody.parentElement.children).forEach(el => {
+      if (el !== postBody) el.style.display = 'none';
+    });
+  }
+</script>
+
+
+
+
+
+
+<style>
+  /* 1. 블로그스팟 테마 외곽 요소, 사이드바, 최상단 헤더/공유 아이콘 숨김 */
+  body > *:not(.page),
+  header, nav, aside, footer,
+  .bg-photo-container, .bg-photo-overlay,
+  .sidebar-container, .centered-top-container,
+  .centered-top-placeholder,
+  .post-header, .post-footer, .post-bottom,
+  .post-share-buttons, .sharing, .sharing-button,
+  .comments, #comments, .blog-pager, .breadcrumbs,
+  h1.post-title, h3.post-title,
+  .post-bottom svg,
+  .sharing svg {
+    display: none !important;
+  }
+
+  /* 2. 화면 전체 배경(#181818) 통일 및 테마 가로 폭 제한 해제 */
+  html, body, .page, .page_body, .main-inner, 
+  main, .centered-bottom, .centered, .columns, 
+  .column-center-outer, .column-center-inner, 
+  .blog-posts, .post-wrapper, .post-outer-container, 
+  .post-outer, .post, article {
+    background-color: #181818 !important;
+    background-image: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* 3. 본문 가로 폭 확장 및 상단 패딩 제거 */
+  .post-body {
+    max-width: 96% !important;
+    width: 96% !important;
+    margin: 0 auto !important;
+    padding: 0 20px 45px !important; /* 상단 여백 0으로 제거 */
+    box-sizing: border-box !important;
+  }
+
+  .post-body > div,
+  .post-body > section,
+  .post-body > main,
+  .post-body table {
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 3-1. 기준 코드의 상단 헤더(.dqa-page-header) 과도한 여백(125px) 강제 제거 */
+  #dqa-directory-top.dqa-page-header,
+  .dqa-page-header {
+    padding-top: 20px !important;    /* 화면 최상단과 제목 사이 최소 여백 (완전히 붙이려면 0px로 변경) */
+    padding-bottom: 30px !important; /* 제목과 배너 사이 간격 축소 */
+    margin-top: 0 !important;
+  }
+
+  /* 4. 메인 제목(DQA Archive) 원래 캘리그라피 서체 유지 및 순수 흰색 적용 */
+  #dqa-directory-top h2.dqa-custom-title {
+    font-family: 'Kaushan Script', cursive !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    margin-top: 0 !important;
+    margin-bottom: 12px !important;
+    line-height: 1.2 !important;
+  }
+
+  /* 5. DQA Archive 제목을 제외한 나머지 영역에 지정 폰트 적용 */
+  .dqa-page-header p,
+  .dqa-dashboard-wrap,
+  .dqa-dashboard-wrap * {
+    font-family: "Poppins", "Nanum Gothic", "맑은 고딕", "Malgun Gothic", sans-serif !important;
+  }
+
+  /* 6. 폴더 경로 링크의 불필요한 박스·테두리 제거 및 회색 톤(#999999) 적용 */
+  .dqa-item-path a,
+  .dqa-item-path a * {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    color: #999999 !important;
+    -webkit-text-fill-color: #999999 !important;
+    font-weight: 400 !important;
+    text-decoration: none !important;
+  }
+  .dqa-item-path a:hover {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-weight: 700 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 4px;
+  }
+
+  /* 7. 섹션 그룹 제목(연간 관리 등) 및 항목명(품질 전략 등) 순수 흰색 + 볼드 통일 */
+  .post-body strong,
+  .post-body b,
+  .dqa-group-title,
+  .dqa-item-name {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-weight: 700 !important;
+  }
+
+  /* 8. 그룹 타이틀 좌측 세로 바 및 리스트 구분선 차분한 회색 톤 통일 */
+  .dqa-group-title::before {
+    background-color: #888888 !important;
+  }
+  .dqa-list-card {
+    border-top: 1px solid #333333 !important;
+    border-bottom: 1px solid #333333 !important;
+  }
+  .dqa-row {
+    border-bottom: 1px solid #262626 !important;
+  }
+  .dqa-row:hover {
+    background-color: #212121 !important;
+  }
+
+  /* 9. 상단 부제목 및 안내 배너 문구 회색 톤(#999999) 통일 */
+  .dqa-page-header p,
+  .dqa-dashboard-wrap > div:first-child,
+  .dqa-dashboard-wrap > div:first-child span {
+    color: #999999 !important;
+    -webkit-text-fill-color: #999999 !important;
+    font-weight: 400 !important;
+  }
+
+  /* 10. 상단 안내 배너 컨테이너 배경 스타일 */
+  .dqa-dashboard-wrap > div:first-child {
+    background-color: #212121 !important;
+    border: 1px solid #333333 !important;
+  }
+
+  /* 11. 상단 배너 내 실제 버튼(QA Workspace 전체 맵, 탐색기 설정 가이드)만 박스 스타일 유지 */
+  .dqa-dashboard-wrap > div:first-child a,
+  .dqa-dashboard-wrap > div:first-child a * {
+    background-color: #242424 !important;
+    border: 1px solid #383838 !important;
+    color: #e5e5e5 !important;
+    -webkit-text-fill-color: #e5e5e5 !important;
+    font-weight: 400 !important;
+    text-decoration: none !important;
+  }
+  .dqa-dashboard-wrap > div:first-child a:hover {
+    background-color: #2e2e2e !important;
+    border-color: #555555 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+</style>
+
+<script>
+  (function() {
+    // 1. Google Fonts(Poppins & Nanum Gothic) 로드
+    var d = ['https:/', '/fonts', '.google', 'apis.com', '/css2?family=Nanum+Gothic:wght@400;700&family=Poppins:wght@400;600;700&display=swap'].join('');
+    if (!document.getElementById('dqa-archive-font')) {
+      var link = document.createElement('link');
+      link.id = 'dqa-archive-font';
+      link.rel = 'stylesheet';
+      link.href = d;
+      document.head.appendChild(link);
+    }
+
+    // 2. 지정 폰트, 섹션/항목명 볼드, 부제목/경로 회색 톤 강제 적용
+    var targetFont = '"Poppins", "Nanum Gothic", "맑은 고딕", "Malgun Gothic", sans-serif';
+    function forceStyle() {
+      // 메인 타이틀(DQA Archive)은 Kaushan Script 및 순수 흰색 고정
+      var mainTitle = document.querySelector('#dqa-directory-top h2.dqa-custom-title');
+      if (mainTitle) {
+        mainTitle.style.setProperty('font-family', "'Kaushan Script', cursive", 'important');
+        mainTitle.style.setProperty('color', '#ffffff', 'important');
+        mainTitle.style.setProperty('-webkit-text-fill-color', '#ffffff', 'important');
+      }
+
+      // 본문 전체 폰트 강제 적용
+      var targets = document.querySelectorAll('.dqa-page-header p, .dqa-dashboard-wrap, .dqa-dashboard-wrap *');
+      targets.forEach(function(el) {
+        el.style.setProperty('font-family', targetFont, 'important');
+      });
+
+      // 섹션 그룹 제목 및 항목명 순수 흰색 + 볼드(700) 강제 적용
+      var boldItems = document.querySelectorAll('.dqa-group-title, .dqa-item-name');
+      boldItems.forEach(function(el) {
+        el.style.setProperty('color', '#ffffff', 'important');
+        el.style.setProperty('-webkit-text-fill-color', '#ffffff', 'important');
+        el.style.setProperty('font-weight', '700', 'important');
+      });
+
+      // 부제목 및 배너 설명 문구 회색(#999999) + 일반 굵기(400) 유지
+      var subTexts = document.querySelectorAll('.dqa-page-header p, .dqa-dashboard-wrap > div:first-child span');
+      subTexts.forEach(function(el) {
+        el.style.setProperty('color', '#999999', 'important');
+        el.style.setProperty('-webkit-text-fill-color', '#999999', 'important');
+        el.style.setProperty('font-weight', '400', 'important');
+      });
+    }
+
+    forceStyle();
+    document.addEventListener('DOMContentLoaded', forceStyle);
+    window.addEventListener('load', forceStyle);
+
+    var observer = new MutationObserver(forceStyle);
+    observer.observe(document.body, { childList: true, subtree: true });
+  })();
+</script>
+
+
+<style>
+  /* 기존 스타일은 그대로 두고, 아래 모바일 반응형 CSS만 <style> 맨 아래에 추가하세요 */
+
+  @media (max-width: 768px) {
+    /* 1. 모바일 좌우 여백 최적화 (96% -> 100%, 패딩 축소) */
+    .post-body {
+      max-width: 100% !important;
+      width: 100% !important;
+      padding: 0 12px 40px !important;
+    }
+
+    .tree-header {
+      padding-top: 16px !important;
+    }
+
+    .tree-header h2 {
+      font-size: 36px !important;
+      margin-bottom: 10px !important;
+    }
+
+    .tree-header p {
+      font-size: 13px !important;
+      word-break: keep-all !important;
+    }
+
+    /* 2. 상단 검색창 및 컨트롤 버튼 모바일 정렬 */
+    .tree-controls,
+    .tree-toolbar,
+    .tree-search-wrap {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 8px !important;
+    }
+
+    .tree-search {
+      width: 100% !important;
+      flex: 1 1 100% !important;
+      font-size: 14px !important;
+    }
+
+    .tree-btn {
+      flex: 1 1 auto !important;
+      text-align: center !important;
+      white-space: nowrap !important;
+      padding: 8px 10px !important;
+      font-size: 12.5px !important;
+    }
+
+    /* 3. 최상위 폴더 카드 헤더 세로 배치 (폴더명 잘림 & 버튼 찌그러짐 방지) */
+    #folderTreeMount [class*="header"],
+    #folderTreeMount [class*="group-head"],
+    #folderTreeMount [class*="parent"] {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      gap: 6px !important;
+      padding: 12px !important;
+    }
+
+    /* 폴더명 한 줄 고정 (00-경영일반, 43-개발 등 글자 깨짐 방지) */
+    #folderTreeMount [class*="header"] span:not([class*="desc"]):not([class*="arrow"]):not([class*="toggle"]),
+    #folderTreeMount [class*="title"],
+    #folderTreeMount [class*="name"] {
+      white-space: nowrap !important;
+      word-break: keep-all !important;
+      font-size: 14.5px !important;
+    }
+
+    /* 폴더 설명 문구(- 팀 기본 방침...)는 다음 줄로 자연스럽게 내려서 전체 폭 사용 */
+    #folderTreeMount [class*="desc"],
+    #folderTreeMount [class*="info"] {
+      flex: 1 1 100% !important;
+      width: 100% !important;
+      order: 3 !important;
+      font-size: 12.5px !important;
+      line-height: 1.4 !important;
+      padding-left: 18px !important;
+      margin-top: 2px !important;
+      word-break: keep-all !important;
+    }
+
+    /* 4. '상위폴더 열기', '경로복사' 버튼 줄바꿈 금지 및 우측 정렬 */
+    #folderTreeMount button,
+    #folderTreeMount a[class*="btn"],
+    #folderTreeMount [class*="btn"] {
+      white-space: nowrap !important;
+      word-break: keep-all !important;
+      flex-shrink: 0 !important;
+      margin-left: auto !important;
+      padding: 5px 10px !important;
+      font-size: 12px !important;
+      order: 2 !important;
+    }
+
+    /* 5. 하위 트리 리스트 좌측 들여쓰기 축소 (모바일 가로 공간 확보) */
+    #folderTreeMount ul,
+    #folderTreeMount [class*="children"],
+    #folderTreeMount [class*="sub"] {
+      padding-left: 14px !important;
+    }
+  }
+</style>
+
