@@ -287,6 +287,13 @@
     font-family: "Poppins", "Nanum Gothic", "맑은 고딕", "Malgun Gothic", sans-serif !important;
   }
 
+  /* 어두운 배경에서 테마가 검정 글자색을 강제하는 경우에도 본문 글자가 보이도록 기본 색상 지정 */
+  .guide-header, .guide-header *,
+  .guide-wrap, .guide-wrap * {
+    color: #e5e5e5 !important;
+    -webkit-text-fill-color: #e5e5e5 !important;
+  }
+
   /* 5. 메인 제목, 단계별 제목, 강조 텍스트 순수 흰색(#ffffff) + 볼드 통일 */
   .guide-header h2,
   .step-title,
